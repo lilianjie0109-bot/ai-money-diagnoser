@@ -1,0 +1,34 @@
+import streamlit as st
+
+st.title("AI 个人能力变现诊断器")
+
+st.write("输入你的能力、经历、兴趣和赚钱方向，获得一份初步的变现建议。")
+
+skills = st.text_area("你会什么？", placeholder="例如：写作、运营、销售、设计、教学、数据分析...")
+
+experience = st.text_area("你有哪些经历？", placeholder="例如：做过社群运营、带过团队、做过副业、服务过客户...")
+
+interests = st.text_area("你对什么感兴趣？", placeholder="例如：AI 工具、个人成长、职场发展、亲子教育...")
+
+money_goal = st.text_area("你想通过什么方式赚钱？", placeholder="例如：咨询、课程、陪跑、内容、社群、服务...")
+
+if st.button("生成诊断"):
+    if not skills.strip() or not experience.strip() or not interests.strip() or not money_goal.strip():
+        st.warning("请先完整填写 4 个问题，这样诊断结果会更准确。")
+    else:
+        st.subheader("你的初步变现诊断")
+
+        st.write("**1. 可能的变现方向**")
+        st.write(f"你可以围绕「{skills}」设计一个轻量服务，先从一对一咨询或小课开始。")
+
+        st.write("**2. 目标客户**")
+        st.write(f"优先寻找和你经历相似、但还没有走到你当前阶段的人。你的经历包括：{experience}")
+
+        st.write("**3. 服务包装**")
+        st.write(f"可以把你的兴趣「{interests}」和能力结合，包装成一个清晰的小服务，例如：一次 60 分钟诊断 + 一份行动建议。")
+
+        st.write("**4. 定价建议**")
+        st.write("第一版可以从 99 元到 299 元开始测试，重点不是立刻赚很多钱，而是验证是否有人愿意为这个问题付费。")
+
+        st.write("**5. 下一步行动**")
+        st.write(f"未来 7 天，你可以围绕「{money_goal}」写一个服务介绍，并找 3 个潜在客户免费或低价测试。")
