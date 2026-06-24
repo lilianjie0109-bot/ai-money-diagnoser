@@ -15,9 +15,22 @@ def image_to_data_url(image_path):
     return f"data:image/png;base64,{encoded_image}"
 
 
+def get_secret_value(name):
+    value = os.environ.get(name)
+    if value:
+        return value
+
+    try:
+        return st.secrets.get(name)
+    except FileNotFoundError:
+        return None
+
+
 def generate_diagnosis(skills, experience, interests, money_goal):
+    api_key = get_secret_value("DEEPSEEK_API_KEY")
+
     client = OpenAI(
-        api_key=os.environ.get("DEEPSEEK_API_KEY"),
+        api_key=api_key,
         base_url="https://api.deepseek.com",
     )
 
@@ -242,7 +255,7 @@ st.caption("提示：接入 DeepSeek 后，每次点击生成都会调用一次 
 if st.button("生成诊断", use_container_width=True):
     if not skills.strip() or not experience.strip() or not interests.strip() or not money_goal.strip():
         st.warning("请先完整填写 4 个问题，这样诊断结果会更准确。")
-    elif not os.environ.get("DEEPSEEK_API_KEY"):
+    elif not get_secret_value("DEEPSEEK_API_KEY"):
         st.error("还没有设置 DEEPSEEK_API_KEY，所以暂时不能调用 DeepSeek。")
         st.code('$env:DEEPSEEK_API_KEY="你的 DeepSeek API Key"', language="powershell")
     else:
