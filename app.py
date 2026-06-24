@@ -1,8 +1,15 @@
 import streamlit as st
 
+st.set_page_config(page_title="AI 个人能力变现诊断器", layout="centered")
+
 st.title("AI 个人能力变现诊断器")
 
 st.write("输入你的能力、经历、兴趣和赚钱方向，获得一份初步的变现建议。")
+
+st.divider()
+
+st.subheader("第一步：填写你的个人背景")
+st.caption("信息越具体，诊断建议越容易落到真实场景。")
 
 skills = st.text_area("你会什么？", placeholder="例如：写作、运营、销售、设计、教学、数据分析...")
 
@@ -12,11 +19,13 @@ interests = st.text_area("你对什么感兴趣？", placeholder="例如：AI �
 
 money_goal = st.text_area("你想通过什么方式赚钱？", placeholder="例如：咨询、课程、陪跑、内容、社群、服务...")
 
+st.divider()
+
 if st.button("生成诊断"):
     if not skills.strip() or not experience.strip() or not interests.strip() or not money_goal.strip():
         st.warning("请先完整填写 4 个问题，这样诊断结果会更准确。")
     else:
-        st.subheader("你的初步变现诊断")
+        st.subheader("第二步：查看你的初步变现诊断")
 
         st.write("**1. 可能的变现方向**")
         st.write(f"你可以围绕「{skills}」设计一个轻量服务，先从一对一咨询或小课开始。")
